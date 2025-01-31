@@ -205,5 +205,142 @@
     "updatedAt": {
       "$date": "2024-12-06T06:35:21.340Z"
     }
-  }
+  },
+  [
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeedc"
+      },
+      "name": "Samsung Galaxy S24 Ultra",
+      "description": "Next-gen smartphone with a 200MP camera and cutting-edge performance.",
+      "price": 1399.99,
+      "category": "Smartphones",
+      "imageUrl": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.7lv1mY8ptGQ1hGoIhA2-XgHaEK%26pid%3DApi&f=1&ipt=99b704a0783fda4c5447a88da8cb40c07ca7ebdc0e3a347e0b90ae0c4ebafcfa&ipo=images",
+      "seller": {
+        "name": "TechVision Co.",
+        "rating": 4.9,
+        "contact": "contact@techvision.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeede"
+      },
+      "name": "GoPro HERO12 Black",
+      "description": "Ultra-durable action camera with 5K video and 20MP photos.",
+      "price": 499.99,
+      "category": "Cameras",
+      "imageUrl": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.MnYSFQ1vQm7zqSExPTbA4wHaHa%26pid%3DApi&f=1&ipt=c5b94e4322a7b56d8cc93f7b0a17e7ff0c4f6363992118e47f6f27b831731777&ipo=images",
+      "seller": {
+        "name": "ActionTech",
+        "rating": 4.7,
+        "contact": "support@actiontech.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeedf"
+      },
+      "name": "Sony A7 IV Mirrorless Camera",
+      "description": "Professional full-frame mirrorless camera with exceptional autofocus.",
+      "price": 2499.99,
+      "category": "Cameras",
+      "imageUrl": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%3Fid%3DOIP.CcxpgyZZybV6xH4D1Ox9fQHaEK%26pid%3DApi&f=1&ipt=30d3fd68ed195ef94d1d9e1e38abdf76d1570cfc13e957053d2b92fe6b86d32e&ipo=images",
+      "seller": {
+        "name": "Pro Imaging",
+        "rating": 4.9,
+        "contact": "support@proimaging.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeee0"
+      },
+      "name": "Lenovo Legion 5 Pro Gaming Laptop",
+      "description": "High-performance gaming laptop with Ryzen 9 processor and RTX 3070 GPU.",
+      "price": 1899.99,
+      "category": "Laptops",
+      "imageUrl": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.wQzTY21B6x7lER0jFZV4VAHaFj%26pid%3DApi&f=1&ipt=94f7c4f0f850f02e6ccebe1a5b9b24c3d042f8cc5fa1ae7d913f3e773b34cc61&ipo=images",
+      "seller": {
+        "name": "TechMasters",
+        "rating": 4.8,
+        "contact": "info@techmasters.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeee1"
+      },
+      "name": "Microsoft Surface Pro 9",
+      "description": "Convertible tablet-laptop with ultra-portable design and powerful specs.",
+      "price": 1299.99,
+      "category": "Tablets",
+      "imageUrl": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.hYNxZecPNEBo9dmtm4T0bAHaFj%26pid%3DApi&f=1&ipt=9bbf12624a325b4d02b5a49e54cc1259beff9fbd9682c8bff06eb3b4826f9d24&ipo=images",
+      "seller": {
+        "name": "Microsoft",
+        "rating": 4.7,
+        "contact": "support@microsoft.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeee2"
+      },
+      "name": "Bose QuietComfort 45 Headphones",
+      "description": "Premium noise-canceling headphones with all-day comfort.",
+      "price": 329.99,
+      "category": "Headphones",
+      "imageUrl": "https://m.media-amazon.com/images/I/61Psb-Jzp9L._AC_SL1500_.jpg",
+      "seller": {
+        "name": "AudioHaven",
+        "rating": 4.9,
+        "contact": "contact@audiohaven.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeee3"
+      },
+      "name": "Xiaomi Mi Band 7 Pro",
+      "description": "Smart fitness band with heart rate monitoring and sleep tracking.",
+      "price": 89.99,
+      "category": "Wearables",
+      "imageUrl": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%3Fid%3DOIP.m1iVBBuPPHseGJZ5Ex4ifAHaE8%26pid%3DApi&f=1&ipt=6513b7d378f38d2b97c35c0d6a3d19bc3ae59b3c0e659f5c9b6f5c0cbdb8ab42&ipo=images",
+      "seller": {
+        "name": "SmartTech",
+        "rating": 4.7,
+        "contact": "support@smarttech.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeee4"
+      },
+      "name": "Philips Sonicare 9900 Prestige",
+      "description": "Advanced electric toothbrush with superior plaque control and smart sensor technology.",
+      "price": 219.99,
+      "category": "Smart Home",
+      "imageUrl": "https://m.media-amazon.com/images/I/61EXU8BuGZL._AC_SL1100_.jpg",
+      "seller": {
+        "name": "Philips",
+        "rating": 4.8,
+        "contact": "support@philips.com"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "675395a098ab18be535eeee5"
+      },
+      "name": "Asus ROG Strix G15 Gaming Laptop",
+      "description": "High-performance gaming laptop with Ryzen 7 processor and RTX 3070.",
+      "price": 1799.99,
+      "category": "Laptops",
+      "imageUrl": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP._WlJlb6l7rYdRgIc6FICgQHaFj%26pid%3DApi&f=1&ipt=2e2a803f43c5c928634e9be57429c571edcd1c10bb8c879f9d0b944f03c5b9f7&ipo=images",
+      "seller": {
+        "name": "Asus",
+        "rating": 4.7,
+        "contact": "support@asus.com"
+      }
+    }
+  ]
 ]
