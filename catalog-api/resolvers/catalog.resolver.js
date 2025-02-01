@@ -1,56 +1,99 @@
 import mongoose from "mongoose";
 import Product from "../models/product.model.js";
-//hi
+import { GraphQLError } from "graphql";
+
 const catalogResolvers = {
   Query: {
-    getCatalog: async () => {
+    getCatalog: async (_, { first = 10, after }) => {
       try {
-        return await Product.find();
+        const query = after
+          ? { _id: { $gt: new mongoose.Types.ObjectId(after) } }
+          : {};
+
+        const products = await Product.find(query)
+          .sort({ _id: 1 }) // Sort in ascending order
+          .limit(first)
+          .select("_id name description price category imageUrl seller")
+          .lean();
+
+        return {
+          edges: products.map((product) => ({
+            node: { ...product, id: product._id.toString() },
+            cursor: product._id.toString(),
+          })),
+          pageInfo: {
+            hasNextPage: products.length === first, // If we got 'first' items, more might exist
+            endCursor:
+              products.length > 0
+                ? products[products.length - 1]._id.toString()
+                : null,
+          },
+        };
       } catch (error) {
         console.error("Error fetching catalog:", error);
-        throw new Error("Failed to fetch catalog.");
+        throw new GraphQLError("Failed to fetch catalog.", {
+          extensions: { code: "INTERNAL_ERROR" },
+        });
       }
     },
+
     getCatalogById: async (_, { id }) => {
       try {
-        // Validate the MongoDB ObjectId
         if (!mongoose.Types.ObjectId.isValid(id)) {
-          throw new Error("Invalid product ID.");
+          throw new GraphQLError("Invalid product ID.", {
+            extensions: { code: "INVALID_INPUT" },
+          });
         }
 
-        const product = await Product.findById(id);
+        const product = await Product.findById(id)
+          .select("_id name description price category imageUrl seller")
+          .lean();
+
         if (!product) {
-          throw new Error("Product not found.");
+          throw new GraphQLError("Product not found.", {
+            extensions: { code: "NOT_FOUND" },
+          });
         }
 
-        return product;
+        // Map _id to id
+        return {
+          ...product,
+          id: product._id.toString(),
+        };
       } catch (error) {
         console.error("Error fetching product by ID:", error);
-        throw new Error("Failed to fetch product.");
+        throw new GraphQLError("Failed to fetch product.", {
+          extensions: { code: "INTERNAL_ERROR" },
+        });
       }
     },
   },
+
   Mutation: {
-    addCatalog: async (_, args) => {
+    addCatalog: async (_, { input }) => {
       try {
+        const { name, description, price, category, imageUrl, seller } = input;
+
         const newCatalog = new Product({
-          name: args.name,
-          description: args.description,
-          price: args.price,
-          category: args.category,
-          imageUrl: args.imageUrl,
-          seller: {
-            name: args.sellerName,
-            rating: args.sellerRating,
-            contact: args.sellerContact,
-          },
+          name,
+          description,
+          price,
+          category,
+          imageUrl,
+          seller,
         });
 
         const savedProduct = await newCatalog.save();
-        return savedProduct;
+
+        return {
+          ...savedProduct.toObject(),
+          id: savedProduct._id.toString(), // Map _id to id after saving
+        };
       } catch (error) {
         console.error("Error adding new catalog:", error);
-        throw new Error("Failed to add catalog.");
+        throw new GraphQLError("Failed to add catalog.", {
+          extensions: { code: "INTERNAL_ERROR" },
+        });
       }
     },
   },

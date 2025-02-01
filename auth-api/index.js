@@ -43,15 +43,36 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      maxAge: 1000 * 60 * 60 * 24 * 7,
+      maxAge: 1000 * 60 * 60 * 24 * 7, // Session expires in 7 days
       httpOnly: true,
+      secure: process.env.NODE_ENV === "production", // Secure cookie in production
     },
     store: store,
   })
 );
 
+// Initialize Passport.js
 app.use(passport.initialize());
 app.use(passport.session());
+
+// Session expiration check middleware
+app.use((req, res, next) => {
+  if (req.isAuthenticated()) {
+    const sessionExpiration = req.session.cookie.expires;
+    if (sessionExpiration && new Date(sessionExpiration) < new Date()) {
+      req.logout((err) => {
+        if (err) {
+          console.error("Error logging out:", err);
+        }
+        res.redirect("/login"); // Redirect to login or return an API response
+      });
+    } else {
+      next();
+    }
+  } else {
+    next();
+  }
+});
 
 const server = new ApolloServer({
   typeDefs: mergedTypeDefs,
@@ -64,7 +85,7 @@ await server.start();
 app.use(
   "/graphql",
   cors({
-    origin: "*",
+    origin: "*", // Allowing all origins; refine this for production
     credentials: true,
   }),
   express.json(),

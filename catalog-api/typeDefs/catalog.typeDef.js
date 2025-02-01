@@ -16,8 +16,23 @@ const catalogTypeDefs = `#graphql
     updatedAt: String!
   }
 
+  type ProductEdge {
+    node: Catalog!
+    cursor: String!
+  }
+
+  type PageInfo {
+    hasNextPage: Boolean!
+    endCursor: String
+  }
+
+  type ProductConnection {
+    edges: [ProductEdge!]!
+    pageInfo: PageInfo!
+  }
+
   type Query {
-    getCatalog: [Catalog!]!
+    getCatalog(first: Int, after: String): ProductConnection!
     getCatalogById(id: ID!): Catalog
   }
 
