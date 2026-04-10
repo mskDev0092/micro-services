@@ -13,7 +13,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@apollo/server": "^4.10.0",
+    "@apollo/server": "^5.5.0",
     "@graphql-tools/merge": "^9.0.3",
     "cron": "^3.1.6",
     "dotenv": "^16.4.5",
