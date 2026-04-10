@@ -1,5 +1,24 @@
 # microservices-api
 
-# Authentication API used to register new users, Login, Logout, RBAC
+> ⚠️ **Note**: These microservices are not actively maintained. The frontend (Next.js) is the primary focus.
 
-# Catalog API used to create, read, delete products (crud) if user is seller or admin or get request for all users will be open to display catalog
+## Status
+
+- **Auth API**: Unmaintained - GraphQL Apollo server for authentication (register, login, logout, RBAC)
+- **Catalog API**: Unmaintained - GraphQL Apollo server for product CRUD operations
+
+## Quick Start (if you want to run them)
+
+```bash
+# Auth API (port 4000)
+cd micro-services/auth-api
+npm install
+npm run dev
+
+# Catalog API (port 5000)
+cd micro-services/catalog-api
+npm install
+npm run dev
+```
+
+> **Note**: Requires MongoDB. Create `.env` files with `MONGO_URI` and `SESSION_SECRET`.
